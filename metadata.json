@@ -1,0 +1,6 @@
+{
+  "name": "Dear Pilya",
+  "description": "A heartfelt New Year celebration keepsake for Pilya featuring custom countdown timers and interactive greeting cards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

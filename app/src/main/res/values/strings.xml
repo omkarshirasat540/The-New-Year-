@@ -1,0 +1,103 @@
+<resources>
+    <string name="app_name">Dear Pilya</string>
+
+    <!-- Navigation -->
+    <string name="nav_countdown">Countdown</string>
+    <string name="nav_cards">Cards</string>
+    <string name="nav_promises">Joy Jar</string>
+    <string name="nav_letter">Letter</string>
+
+    <!-- Hero & Countdown Screen -->
+    <string name="hero_badge">FOR MY BESTIE</string>
+    <string name="hero_title">Happy New Year, Pilya</string>
+    <string name="hero_subtitle">The best thing that happened to me this year</string>
+    <string name="countdown_section_title">Midnight Countdown</string>
+    <string name="countdown_new_year_label">Until %1$d Begins</string>
+    <string name="countdown_arrived_title">It\'s %1$d, Pilya!</string>
+    <string name="countdown_arrived_subtitle">Cheers to another year of laughter, love, and unforgettable memories.</string>
+    <string name="label_days">DAYS</string>
+    <string name="label_hours">HOURS</string>
+    <string name="label_minutes">MINS</string>
+    <string name="label_seconds">SECS</string>
+    <string name="action_celebrate_now">Celebrate Now</string>
+    <string name="action_add_timer">Add Timer</string>
+    <string name="custom_timers_title">Our Special Countdowns</string>
+    <string name="custom_timers_subtitle">Moments worth counting down to together</string>
+    <string name="teaser_cards_title">6 Sealed Greeting Cards</string>
+    <string name="teaser_cards_progress">%1$d of %2$d opened with love</string>
+    <string name="teaser_cards_cta">Open Cards</string>
+    <string name="empty_timers_message">Tap Add Timer to create a countdown for your next coffee date, trip, or birthday.</string>
+
+    <!-- Add Timer Sheet -->
+    <string name="sheet_add_timer_title">New Custom Countdown</string>
+    <string name="label_timer_title">Moment title</string>
+    <string name="hint_timer_title">e.g. Bestie Coffee Date</string>
+    <string name="label_timer_note">Sweet note (optional)</string>
+    <string name="hint_timer_note">Write a little reminder for Pilya</string>
+    <string name="label_timer_date">Target date</string>
+    <string name="label_timer_time">Target time</string>
+    <string name="label_timer_theme">Card mood</string>
+    <string name="action_save_timer">Save Countdown</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="error_timer_title_empty">Please give your countdown a name.</string>
+
+    <!-- Greeting Cards Screen -->
+    <string name="cards_header_title">Greeting Cards</string>
+    <string name="cards_header_subtitle">Tap any card to flip it open and read what my heart wants to tell you</string>
+    <string name="filter_all">All</string>
+    <string name="filter_unopened">Unopened</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="badge_new">SEALED</string>
+    <string name="badge_opened">OPENED</string>
+    <string name="hint_tap_to_open">Tap to open</string>
+    <string name="hint_tap_to_close">Tap to flip back</string>
+    <string name="action_send_hug">Send a Hug</string>
+    <string name="hugs_sent_label">%1$d hugs sent</string>
+    <string name="action_share_card">Share</string>
+    <string name="empty_cards_favorites">Tap the heart on any card to keep your favorite messages here.</string>
+    <string name="empty_cards_unopened">You opened every single card! Happy New Year, Pilya.</string>
+
+    <!-- Promises & Joy Jar Screen -->
+    <string name="jar_header_title">Pilya\'s Joy Jar</string>
+    <string name="jar_header_subtitle">A little jar full of truths, giggles, and promises for you</string>
+    <string name="action_pick_note">Pick a Note</string>
+    <string name="action_pick_another">Pick Another Note</string>
+    <string name="meter_title">Official Pilya Report</string>
+    <string name="meter_height_label">Height</string>
+    <string name="meter_height_value">Short &amp; Pocket-Sized</string>
+    <string name="meter_heart_label">Heart Size</string>
+    <string name="meter_heart_value">Literally Infinite</string>
+    <string name="meter_joy_label">Joy Brought</string>
+    <string name="meter_joy_value">Off Every Chart</string>
+    <string name="meter_tap_hint">Tap to measure Pilya\'s heart again</string>
+    <string name="promises_section_title">My Promises to You</string>
+    <string name="promises_section_subtitle">No matter the season or situation</string>
+
+    <!-- Letter & Wishes Screen -->
+    <string name="letter_header_title">My New Year Letter</string>
+    <string name="letter_header_subtitle">Written from the heart, only for Pilya</string>
+    <string name="wax_seal_label">Break Seal to Read</string>
+    <string name="wax_seal_hint">Tap the gold seal to open your letter</string>
+    <string name="action_light_sparkler">Sparkler Mode</string>
+    <string name="wishes_section_title">Our Wishes for %1$d</string>
+    <string name="wishes_section_subtitle">Add dreams and moments we want to share</string>
+    <string name="hint_new_wish">Write a New Year wish for us…</string>
+    <string name="action_add_wish">Add Wish</string>
+    <string name="empty_wishes_message">Add your first wish for the new year above.</string>
+
+    <!-- Celebration Modal -->
+    <string name="celebration_title">Happy New Year,\nPilya!</string>
+    <string name="celebration_body">Thank you for coming into my life this year and filling every day with so much joy. Here\'s to loving you forever and always being by your side.</string>
+    <string name="celebration_close">Back to Keepsake</string>
+    <string name="celebration_more_fireworks">More Sparkles</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_hero_banner">Golden New Year sparklers glowing over midnight plum sky</string>
+    <string name="cd_card_art">Greeting card illustration</string>
+    <string name="cd_favorite_card">Favorite card</string>
+    <string name="cd_unfavorite_card">Remove from favorites</string>
+    <string name="cd_delete_timer">Delete countdown timer</string>
+    <string name="cd_delete_wish">Delete wish</string>
+    <string name="cd_celebrate_timer">Celebrate this moment</string>
+    <string name="cd_share_card">Share greeting card message</string>
+</resources>

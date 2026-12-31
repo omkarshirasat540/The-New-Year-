@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dear Pilya — Happy New Year</title>
+  <meta name="description" content="A heartfelt New Year celebration keepsake for Pilya with live Indian Standard Time countdowns, interactive flipping greeting cards, a Joy Jar, and a wax-sealed letter." />
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <canvas id="burstCanvas" aria-hidden="true"></canvas>
+
+  <div class="app-shell">
+    <!-- Desktop / Tablet Top Navigation -->
+    <header class="top-nav" aria-label="Primary navigation">
+      <div class="brand-mark">
+        <img src="assets/icon.jpg" alt="Dear Pilya emblem" class="brand-icon" />
+        <span class="brand-name">Dear Pilya</span>
+      </div>
+      <nav class="nav-pills" id="desktopNav">
+        <button class="nav-pill active" data-tab="countdown" type="button">Countdown</button>
+        <button class="nav-pill" data-tab="cards" type="button">Cards</button>
+        <button class="nav-pill" data-tab="promises" type="button">Joy Jar</button>
+        <button class="nav-pill" data-tab="letter" type="button">Letter</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- COUNTDOWN TAB -->
+      <section id="tab-countdown" class="tab-panel active" aria-labelledby="heroTitle">
+        <div class="hero-card">
+          <img src="assets/hero.jpg" alt="Golden New Year sparklers glowing warmly" class="hero-img" />
+          <div class="hero-scrim"></div>
+          <button class="hero-sparkle-btn" id="heroSparkleBtn" type="button" aria-label="Celebrate now">✨</button>
+          <div class="hero-text">
+            <span class="hero-badge">♥ FOR MY BESTIE</span>
+            <h1 id="heroTitle" class="hero-title">Happy New Year, Pilya</h1>
+            <p class="hero-subtitle">The best thing that happened to me this year</p>
+          </div>
+        </div>
+
+        <article class="card primary-countdown-card">
+          <span class="eyebrow-pill" id="primaryCountdownLabel">UNTIL 2027 BEGINS</span>
+          <p class="ist-clock" id="istClock">India Time • --:--:-- -- IST</p>
+          <div class="countdown-grid" id="primaryCountdownGrid">
+            <div class="countdown-tile" id="primaryDaysWrap" hidden>
+              <span class="tile-value" id="primaryDays">00</span>
+              <span class="tile-label">DAYS</span>
+            </div>
+            <div class="countdown-tile">
+              <span class="tile-value" id="primaryHours">00</span>
+              <span class="tile-label">HOURS</span>
+            </div>
+            <div class="countdown-tile">
+              <span class="tile-value" id="primaryMinutes">00</span>
+              <span class="tile-label">MINS</span>
+            </div>
+            <div class="countdown-tile accent-gold">
+              <span class="tile-value" id="primarySeconds">00</span>
+              <span class="tile-label">SECS</span>
+            </div>
+          </div>
+          <p class="arrived-message" id="primaryArrivedMsg" hidden>
+            Cheers to another year of laughter, love, and unforgettable memories!
+          </p>
+          <button class="btn-primary full-width" id="celebrateNowBtn" type="button">
+            🎉 Celebrate Now
+          </button>
+        </article>
+
+        <button class="card teaser-card" id="openCardsTeaser" type="button">
+          <div class="teaser-icon">💌</div>
+          <div class="teaser-body">
+            <h3>6 Sealed Greeting Cards</h3>
+            <p id="teaserProgressText">0 of 6 opened with love</p>
+            <div class="progress-track">
+              <div class="progress-fill" id="teaserProgressBar"></div>
+            </div>
+          </div>
+          <span class="teaser-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <div class="section-header-row">
+          <div>
+            <h2>Our Special Countdowns</h2>
+            <p class="muted-sub">Moments worth counting down to together</p>
+          </div>
+          <button class="btn-outline" id="openAddTimerBtn" type="button">+ Add Timer</button>
+        </div>
+
+        <div id="customTimersList" class="stack-list"></div>
+      </section>
+
+      <!-- GREETING CARDS TAB -->
+      <section id="tab-cards" class="tab-panel" aria-label="Greeting Cards">
+        <div class="page-header">
+          <h1>Greeting Cards</h1>
+          <p class="muted-body">Tap any card to flip it open and read what my heart wants to tell you</p>
+          <div class="progress-meta">
+            <span class="accent-text" id="cardsProgressText">0 of 6 opened with love</span>
+            <span class="gold-text" id="hugCounterText" hidden>0 hugs sent</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="cardsProgressBar"></div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="cardFilters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="unopened" type="button">Unopened</button>
+          <button class="chip" data-filter="favorites" type="button">Favorites</button>
+        </div>
+
+        <div id="cardsList" class="cards-grid"></div>
+      </section>
+
+      <!-- JOY JAR & PROMISES TAB -->
+      <section id="tab-promises" class="tab-panel" aria-label="Pilya's Joy Jar">
+        <div class="page-header">
+          <h1>Pilya's Joy Jar</h1>
+          <p class="muted-body">A little jar full of truths, giggles, and promises for you</p>
+        </div>
+
+        <article class="card joy-jar-card">
+          <button class="jar-button" id="joyJarBtn" type="button" aria-label="Tap jar to pick a note">
+            <svg viewBox="0 0 180 190" class="jar-svg" aria-hidden="true">
+              <defs>
+                <radialGradient id="jarHalo" cx="50%" cy="56%" r="50%">
+                  <stop offset="0%" stop-color="#F9D8E3" stop-opacity="0.85" />
+                  <stop offset="100%" stop-color="#F9D8E3" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <circle cx="90" cy="108" r="80" fill="url(#jarHalo)" />
+              <rect x="54" y="16" width="72" height="19" rx="7" fill="#E8B86D" />
+              <rect x="61" y="34" width="58" height="11" rx="4" fill="#C88A4B" />
+              <path d="M61 45 C32 54, 24 84, 28 152 C30 170, 47 178, 90 178 C133 178, 150 170, 152 152 C156 84, 148 54, 119 45 Z"
+                fill="rgba(255,255,255,0.68)" stroke="rgba(229,122,155,0.62)" stroke-width="3.5" />
+              <circle cx="64" cy="148" r="11" fill="#C44D73" />
+              <circle cx="97" cy="154" r="11" fill="#E8B86D" />
+              <circle cx="122" cy="140" r="11" fill="#7B67A8" />
+              <circle cx="76" cy="127" r="11" fill="#C88A4B" />
+              <circle cx="105" cy="122" r="11" fill="#E57A9B" />
+              <circle cx="56" cy="114" r="11" fill="#C44D73" />
+              <circle cx="118" cy="102" r="11" fill="#E8B86D" />
+              <circle cx="86" cy="99" r="11" fill="#E57A9B" />
+              <circle cx="70" cy="84" r="11" fill="#7B67A8" />
+              <line x1="44" y1="76" x2="42" y2="132" stroke="rgba(255,255,255,0.9)" stroke-width="4.5" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <div id="joyNoteDisplay" class="joy-note-empty">
+            Tap the glowing jar to draw a sweet reminder written for Pilya.
+          </div>
+
+          <button class="btn-primary full-width" id="pickJoyNoteBtn" type="button">
+            ✨ Pick a Note
+          </button>
+        </article>
+
+        <article class="card meter-card" id="heartMeterCard" role="button" tabindex="0">
+          <h3>♥ Official Pilya Report</h3>
+          <div class="meter-row">
+            <div class="meter-labels">
+              <span>Height</span>
+              <span class="lavender-text">Short &amp; Pocket-Sized</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar lavender" style="width: 28%"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-labels">
+              <span>Heart Size</span>
+              <span class="accent-text">Literally Infinite</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar rose" id="heartBar"></div></div>
+          </div>
+          <div class="meter-row">
+            <div class="meter-labels">
+              <span>Joy Brought</span>
+              <span class="gold-text">Off Every Chart</span>
+            </div>
+            <div class="meter-track"><div class="meter-bar gold" id="joyBar"></div></div>
+          </div>
+          <p class="meter-hint">Tap to measure Pilya's heart again</p>
+        </article>
+
+        <div class="section-header-col">
+          <h2>My Promises to You</h2>
+          <p class="muted-sub">No matter the season or situation</p>
+        </div>
+
+        <div id="promisesList" class="stack-list"></div>
+      </section>
+
+      <!-- LETTER & WISHES TAB -->
+      <section id="tab-letter" class="tab-panel" aria-label="New Year Letter">
+        <div class="section-header-row">
+          <div>
+            <h1>My New Year Letter</h1>
+            <p class="muted-sub">Written from the heart, only for Pilya</p>
+          </div>
+          <button class="btn-outline gold" id="sparklerModeBtn" type="button">✨ Sparklers</button>
+        </div>
+
+        <div id="letterContainer"></div>
+
+        <div class="section-header-col" style="margin-top: 28px;">
+          <h2 id="wishesHeading">Our Wishes for 2027</h2>
+          <p class="muted-sub">Add dreams and moments we want to share</p>
+          <form id="wishForm" class="wish-form">
+            <input type="text" id="wishInput" placeholder="Write a New Year wish for us…" maxlength="140" />
+            <button class="btn-primary" type="submit" aria-label="Add wish">+</button>
+          </form>
+        </div>
+
+        <div id="wishesList" class="stack-list"></div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="bottom-nav" id="mobileNav" aria-label="Bottom navigation">
+      <button class="bottom-nav-item active" data-tab="countdown" type="button">
+        <span class="nav-icon">⏱</span>
+        <span class="nav-label">Countdown</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="cards" type="button">
+        <span class="nav-icon">💌</span>
+        <span class="nav-label">Cards</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="promises" type="button">
+        <span class="nav-icon">♥</span>
+        <span class="nav-label">Joy Jar</span>
+      </button>
+      <button class="bottom-nav-item" data-tab="letter" type="button">
+        <span class="nav-icon">📜</span>
+        <span class="nav-label">Letter</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Add Timer Modal -->
+  <div class="modal-backdrop" id="addTimerModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="addTimerTitle">
+      <h2 id="addTimerTitle">New Custom Countdown</h2>
+      <form id="addTimerForm" class="form-stack">
+        <label class="field">
+          <span>Moment title</span>
+          <input type="text" id="timerTitleInput" placeholder="e.g. Pilya's Birthday" required maxlength="60" />
+        </label>
+        <label class="field">
+          <span>Sweet note (optional)</span>
+          <textarea id="timerNoteInput" rows="2" placeholder="Write a little reminder for Pilya" maxlength="160"></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Target date</span>
+            <input type="date" id="timerDateInput" required />
+          </label>
+          <label class="field">
+            <span>Time (IST)</span>
+            <input type="time" id="timerTimeInput" value="19:00" required />
+          </label>
+        </div>
+        <div class="field">
+          <span>Card mood</span>
+          <div class="chip-row" id="moodChips">
+            <button type="button" class="chip active" data-mood="rose">Warm Blush</button>
+            <button type="button" class="chip" data-mood="gold">Golden Spark</button>
+            <button type="button" class="chip" data-mood="lavender">Starlight</button>
+            <button type="button" class="chip" data-mood="amber">Cozy Glow</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-text" id="cancelTimerBtn">Cancel</button>
+          <button type="submit" class="btn-primary">Save Countdown</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Celebration Modal -->
+  <div class="celebration-overlay" id="celebrationModal" hidden>
+    <canvas id="fireworksCanvas" aria-hidden="true"></canvas>
+    <button class="celebration-close" id="celebrationCloseX" type="button" aria-label="Close celebration">✕</button>
+    <div class="celebration-card" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+      <div class="celebration-heart">♥</div>
+      <p class="celebration-eyebrow" id="celebrationEyebrow">2027 CHEERS</p>
+      <h2 id="celebrationTitle">Happy New Year,<br />Pilya!</h2>
+      <p class="celebration-body">
+        Thank you for coming into my life this year and filling every day with so much joy. Here's to loving you forever and always being by your side.
+      </p>
+      <p class="celebration-signoff">— always &amp; forever yours</p>
+      <div class="celebration-actions">
+        <button type="button" class="btn-outline" id="moreSparklesBtn">✨ More Sparkles</button>
+        <button type="button" class="btn-primary" id="celebrationDoneBtn">Back to Keepsake</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
